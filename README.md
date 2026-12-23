@@ -458,7 +458,7 @@ A version is added to this table in the commit after its release, because a comm
 ### Get exactly one version
 
 ```sh
-git clone https://github.com/sbabicz/bpf-filters-for-defenders
+git clone https://github.com/sbabicz-labs/bpf-filters-for-defenders
 cd bpf-filters-for-defenders
 git checkout --detach 9107cbf1db17058b245c6cf966ad87893dd0cc2b   # v1.0.0
 python3 filters.py                                                  # proves the filters of this version on your tcpdump
@@ -467,14 +467,14 @@ python3 filters.py                                                  # proves the
 To cite a filter in a runbook or a report, link to the catalog at that commit. The link never changes:
 
 ```
-https://github.com/sbabicz/bpf-filters-for-defenders/blob/9107cbf1db17058b245c6cf966ad87893dd0cc2b/README.md
+https://github.com/sbabicz-labs/bpf-filters-for-defenders/blob/9107cbf1db17058b245c6cf966ad87893dd0cc2b/README.md
 ```
 
 ### Check a version
 
 ```sh
-git ls-remote https://github.com/sbabicz/bpf-filters-for-defenders v1.0.0   # prints the commit the tag names: compare it with the table
-gh release verify v1.0.0 -R sbabicz/bpf-filters-for-defenders   # checks GitHub's signed record of that release
+git ls-remote https://github.com/sbabicz-labs/bpf-filters-for-defenders v1.0.0   # prints the commit the tag names: compare it with the table
+gh release verify v1.0.0 -R sbabicz-labs/bpf-filters-for-defenders   # checks GitHub's signed record of that release
 git rev-parse HEAD   # inside a clone: the commit you are on
 ```
 
