@@ -445,6 +445,39 @@ python3 filters.py --readme   # regenerate the catalog above from filters.py
 
 Needs `python3` and `tcpdump`, nothing else, and no root: the packets are built in the script and read from files. Last run against tcpdump 4.99 with libpcap 1.10. `filters.py` is the single source: the catalog in this README is generated from it, and the check fails if the two drift apart.
 
+## Versions
+
+Every version is a release whose tag names one commit. In this repository a tag cannot be moved or deleted and a release cannot be changed, by anyone, the owner included. So the commit hash is the version: ask for that hash and you get exactly these files, or an error.
+
+| Version | Date | Commit |
+| --- | --- | --- |
+| v1.0.0 | 2026-12-23 | `9107cbf1db17058b245c6cf966ad87893dd0cc2b` |
+
+A version is added to this table in the commit after its release, because a commit cannot contain its own hash.
+
+### Get exactly one version
+
+```sh
+git clone https://github.com/sbabicz/bpf-filters-for-defenders
+cd bpf-filters-for-defenders
+git checkout --detach 9107cbf1db17058b245c6cf966ad87893dd0cc2b   # v1.0.0
+python3 filters.py                                                  # proves the filters of this version on your tcpdump
+```
+
+To cite a filter in a runbook or a report, link to the catalog at that commit. The link never changes:
+
+```
+https://github.com/sbabicz/bpf-filters-for-defenders/blob/9107cbf1db17058b245c6cf966ad87893dd0cc2b/README.md
+```
+
+### Check a version
+
+```sh
+git ls-remote https://github.com/sbabicz/bpf-filters-for-defenders v1.0.0   # prints the commit the tag names: compare it with the table
+gh release verify v1.0.0 -R sbabicz/bpf-filters-for-defenders   # checks GitHub's signed record of that release
+git rev-parse HEAD   # inside a clone: the commit you are on
+```
+
 ## Contributing
 
 Not accepted. You are welcome to fork it under the license.
